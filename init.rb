@@ -4,8 +4,8 @@ Redmine::Plugin.register :redmine_reminder do
   name 'Advanced reminder'
   author 'Milan Stastny of ALVILA SYSTEMS & Restream'
   description 'E-mail notification of issues due date you are involved in (Assignee, Author, Watcher)'
-  version '0.2.2'
-  url 'https://github.com/Restream/redmine_reminder'
+  version '0.2.3'
+  url 'https://github.com/KrissXan/redmine_reminder'
   author_url 'http://www.alvila.com'
 
   menu :admin_menu,
@@ -14,4 +14,4 @@ Redmine::Plugin.register :redmine_reminder do
     html: { class: 'reminder_options_label' }
 end
 
-require_dependency 'redmine_reminder/hooks'
+require_relative 'lib/redmine_reminder/hooks'

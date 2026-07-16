@@ -1,8 +1,5 @@
 # Advanced Redmine Notifications
 
-[![Build Status](https://travis-ci.org/Restream/redmine_reminder.svg?branch=master)](https://travis-ci.org/Restream/redmine_reminder)
-[![Code Climate](https://codeclimate.com/github/Restream/redmine_reminder/badges/gpa.svg)](https://codeclimate.com/github/Restream/redmine_reminder)
-
 E-mail notification of issues due date you are involved in (Assignee, Author, Watcher, Custom field)
 
 ## Install
@@ -11,15 +8,13 @@ E-mail notification of issues due date you are involved in (Assignee, Author, Wa
 If you are downloading the plugin directly from GitHub,
 you can do so by changing into your plugin directory and issuing a command like
 
-        git clone https://github.com/Restream/redmine_reminder
+        git clone https://github.com/KrissXan/redmine_reminder.git
 
 2. Run the following command to upgrade your database (make a db backup before).
 
         bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 
 3. Restart Redmine
-
-You can also follow plugin installation procedure at http://www.redmine.org/wiki/redmine/Plugins.
 
 ## Usage
 
@@ -33,4 +28,4 @@ You can setup options in administration menu.
 
 ## Compatibility
 
-This version supports redmine 3.x.
+This version supports redmine 5.x.

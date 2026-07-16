@@ -1,3 +1,6 @@
-.reminder_options_label {
-  background-image: url(/plugin_assets/redmine_reminder/images/bell.png);
+a.reminder_options_label.reminder-options {
+  background-image: url(/plugin_assets/redmine_reminder/images/bell.png) !important;
+  background-position: left center;
+  background-repeat: no-repeat;
+  padding-left: 20px;
 }
