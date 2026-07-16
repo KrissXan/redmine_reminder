@@ -3,7 +3,7 @@ class ReminderConfigurationController < ApplicationController
 
   layout 'admin'
 
-  before_filter :require_admin
+  before_action :require_admin
 
   def edit
     @configuration = ReminderConfiguration.instance
@@ -11,7 +11,7 @@ class ReminderConfigurationController < ApplicationController
 
   def update
     @configuration = ReminderConfiguration.instance
-    if @configuration.update_attributes permitted_conf_params
+    if @configuration.update permitted_conf_params
       redirect_to edit_reminder_configuration_url
     else
       render action: 'edit', layout: 'admin'
