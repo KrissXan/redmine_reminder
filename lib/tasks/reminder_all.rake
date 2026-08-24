@@ -30,6 +30,7 @@ namespace :redmine do
 
     collector = RedmineReminder::Collector.new(options)
     collector.collect_reminders.each do |r|
+      next if r.user.is_a?(Group)
       next unless r.user.active?
       ReminderAllMailer.with_synched_deliveries do
         ReminderAllMailer.deliver_reminder_all_if_any(

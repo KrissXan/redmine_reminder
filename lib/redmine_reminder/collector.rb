@@ -18,9 +18,11 @@ class RedmineReminder::Collector
       end
 
       if options.send_to_assigned_to? && issue.assigned_to
-        reminders[issue.assigned_to] ||=
-          RedmineReminder::Reminder.new(issue.assigned_to)
-        reminders[issue.assigned_to][:assigned_to] << issue
+        assignees = issue.assigned_to.is_a?(Group) ? issue.assigned_to.users : [issue.assigned_to]
+        assignees.each do |assignee|
+          reminders[assignee] ||= RedmineReminder::Reminder.new(assignee)
+          reminders[assignee][:assigned_to] << issue
+        end
       end
 
       if options.send_to_watcher?
